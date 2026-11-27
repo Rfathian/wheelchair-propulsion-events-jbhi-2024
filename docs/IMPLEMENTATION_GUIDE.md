@@ -54,8 +54,9 @@ The detector **must not** use the instrumented wheel at run time. The wheel is a
 13. Around each region centre, search the **unfiltered** $|a|$ and take the sample with the largest value as the event instant. **Implementation choice:** a search half-width of about 0.1 s, less than half of the shortest expected push.
 
 ### 2.6 Labelling and pairing
-14. Events alternate between contact and release. Decide which comes first, then label alternately. **Implementation choice:** pick the labelling under which the mean contact→release interval is shorter than the mean release→contact interval. This works for typical steady propulsion, where the push is about 30–45 % of the cycle. Check it for your population.
-15. Pair each contact with the next release. A contact without a release before the next contact means a missed event. Report it; do not silently pair across it.
+14. Events alternate between contact and release, but **do not label them by global alternation** ("first event is a contact, then alternate"). One missed or extra event flips every label after it. On real roller-platform recordings this alone can halve the F1, even when every event is found. Decide each event's label locally, for example from features in a short window around it, and re-synchronise after any gap.
+15. Simple global rules are unreliable. "The push is shorter than the recovery" fails often, because in lab propulsion the push phase was 45–59 % of the cycle. "The larger impact peak is the contact" holds for some people and not for others. Validate any labelling rule per participant against a reference.
+16. Pair each contact with the next release. A contact without a release before the next contact means a missed event. Report it; do not silently pair across it.
 
 ## 3. Parameters at a glance
 
@@ -70,7 +71,11 @@ The detector **must not** use the instrumented wheel at run time. The wheel is a
 | $\hat{x}_e$ smoothing, min peak spacing | suppress ripples and double peaks | — | 35 samples (≈ 0.15 s) | yes |
 | Stage 2 search half-width | where to look for the true instant | "suggested region" | ≈ 0.1 s | no (s) |
 
-**Slow pushing.** With the reference values above, cycles longer than about 1 s put the cycle-energy peak outside the scale range, and detection collapses. For slow or highly variable propulsion, scale $S_{\max}$ and the window length up together, for example by $T_{\text{cycle,max}} / 1\,\text{s}$.
+**Slow pushing.** With the reference values above, cycles longer than about 1 s put the cycle-energy peak outside the scale range, and detection collapses. Self-selected "slow" trials on a roller reached 2 s per cycle. Scale $S_{\max}$ and the window length up together, for example by $T_{\text{cycle,max}} / 1\,\text{s}$.
+
+If you estimate the cycle length from the data first (for example by autocorrelation), beware that the strongest periodicity is often the *event* rhythm. That is half the cycle, because each cycle has two events.
+
+**Units.** Know whether your accelerometer export is in g or in m/s². Amplitude thresholds such as the minimum peak height on $\hat{x}_e$ depend on it.
 
 ## 4. Evaluating against a reference
 

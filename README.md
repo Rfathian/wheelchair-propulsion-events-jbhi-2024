@@ -10,7 +10,12 @@
 
 **Fathian R, Khandan A, Rahmanifar N, Ho C, Rouhani H.** *Feasibility and Validity of Wearable Sensors for Monitoring Temporal Parameters in Manual Wheelchair Propulsion.* IEEE Journal of Biomedical and Health Informatics 2024;28(9):5239–5246. [doi:10.1109/JBHI.2024.3407525](https://doi.org/10.1109/JBHI.2024.3407525)
 
-This repository is the project page for the paper. It explains how the method works, with new diagrams and an implementation guide. **It contains no code and no participant data.** Every signal shown here is synthetic and was generated for illustration. The only numbers taken from the paper are its aggregate results.
+This repository is the project page for the paper. It explains how the method works, with new diagrams and an implementation guide. **It contains no code and no data files.**
+
+Where the figures come from:
+- **Real recordings:** the banner, Figures 1–4 and the animation show **real hand-IMU recordings from one study participant** (de-identified), with contact and release taken from the instrumented wheel.
+- **Synthetic:** Figure 5 uses a synthetic signal to illustrate the two-stage logic.
+- **Published results:** Figure 6 plots the paper's aggregate results.
 
 ---
 
@@ -38,7 +43,9 @@ The question in the paper is whether **one inertial measurement unit (IMU) on th
 - **Hand contact:** the hand lands on the push-rim and the push starts.
 - **Hand release:** the hand leaves the rim and the recovery starts.
 
-<p align="center"><img src="figures/fig1_phases.png" width="860" alt="Three propulsion cycles of synthetic hand acceleration, with hand-contact lines in blue, hand-release lines in orange, push phases shaded, and brackets for push, recovery and cycle time"></p>
+<p align="center"><img src="figures/fig1_phases.png" width="860" alt="Three propulsion cycles of real hand acceleration, with hand-contact lines in blue and hand-release lines in orange from the instrumented wheel, push phases shaded, and brackets for push, recovery and cycle time"></p>
+
+The sharpest acceleration peak in each cycle comes just before the wheel registers contact, as the hand closes on the rim. The push phase covers about 45 % of the cycle here.
 
 Once those two instants are known, every temporal parameter follows: push time, recovery time, cycle time, cadence and the push/recovery ratio.
 
@@ -66,7 +73,7 @@ Small scales capture short, sharp features (the impacts at contact and release).
 
 $$E_s = \sum_{n} \left|\mathrm{CWT}(s,n)\right|^2$$
 
-<p align="center"><img src="figures/fig3_cwt_energy.png" width="900" alt="(a) synthetic hand acceleration with one analysis window highlighted; (b) the scalogram with the event and cycle scales marked; (c) the scale-energy curve with two peaks labelled mu-e for events and mu-c for cycles"></p>
+<p align="center"><img src="figures/fig3_cwt_energy.png" width="900" alt="(a) real hand acceleration with one analysis window highlighted and the wheel-reference events dotted; (b) the scalogram with the event and cycle scales marked; (c) the scale-energy curve with two peaks labelled mu-e for events and mu-c for cycles"></p>
 
 Because propulsion is periodic, $E_s$ has **two peaks**: one at the **cycle scale** $\mu_c$ and one at the **event scale** $\mu_e$, with $\mu_e < \mu_c$. Each stroke contains *two* events (contact and release), so the event rhythm is about twice the cycle rhythm and
 
@@ -80,7 +87,7 @@ People do not push at a constant rate. They start slowly, accelerate, cruise, ea
 
 The paper's cadence-adaptation mechanism tracks the peaks from window to window, much as a tuner follows a sliding note:
 
-<p align="center"><img src="figures/anim_cadence_adaptation.gif" width="860" alt="Animation: the analysis window slides along a synthetic trial that speeds up then slows down; the current scale-energy curve is overlaid on the prior from the previous window, and the tracked event and cycle scales trace the change in cadence"></p>
+<p align="center"><img src="figures/anim_cadence_adaptation.gif" width="860" alt="Animation: the analysis window slides along one participant's real slow, medium and fast trials joined end to end; the current scale-energy curve is overlaid on the prior from the previous window, and the tracked event and cycle scales step down as cadence rises"></p>
 
 For each new window $i$:
 
@@ -92,13 +99,18 @@ For each new window $i$:
 4. **Update.** The new cycle scale $\hat\mu_c$ is the energy peak above the valley, and the new event scale $\hat\mu_e$ is the peak below it. Together they form the posterior estimate, which becomes the prior for the next window.
 5. **Check for abrupt changes.** If the shifted range falls outside the scale range ($\mu_e^{-}+t \le 1$ or $\mu_c^{-}+t \ge S_{\max}$), or the two scales break the factor-of-two relation ($|\hat\mu_c/\hat\mu_e - 2| \ge 0.2$), the change was too fast to track by shifting. In that case a two-term Gaussian mixture is fitted to the energy curves to re-initialise the estimate.
 
-<p align="center"><img src="figures/fig4_cadence_adaptation.png" width="900" alt="(a) true cycle time per stroke and the cycle time implied by the tracked cycle scale, agreeing through slow, speeding-up, fast and easing-off phases; (b) scalogram with the tracked event and cycle scales overlaid; (c) scale-energy curves for slow, speeding-up and fast windows, with both peaks moving to smaller scales as cadence increases"></p>
+<p align="center"><img src="figures/fig4_cadence_adaptation.png" width="900" alt="(a) cycle time per stroke measured by the instrumented wheel and the cycle time implied by the tracked cycle scale from the IMU alone, agreeing across slow, medium and fast trials; (b) scalogram with the tracked event and cycle scales overlaid; (c) scale-energy curves for the slow, medium and fast trials, with both peaks moving to smaller scales as cadence increases"></p>
 
-Panel (a) shows the result: the cycle time implied by the tracked scale follows the true cycle time through every phase of the trial, including the transitions. Panel (c) shows why. As the user speeds up, both energy peaks move left together, and the event peak stays at about half the cycle scale.
+The figure uses real data: one participant's slow, medium and fast trials (45 s of each), joined end to end. The dashed lines mark the joins.
+
+- **Panel (a)** shows the result. The cycle time implied by the tracked scale, computed from the hand IMU alone, follows the cycle time measured by the wheel from about 1.3 s down to about 0.85 s per stroke. It re-locks within a window or two of each change.
+- **Panel (c)** shows why. As the person speeds up, both energy peaks move left together, and the event scale stays at almost exactly half the cycle scale (126/251, 97/196, 85/170).
 
 The paper credits this mechanism for avoiding the false detections that purely shape-based (peak-picking) methods suffer when push style or speed changes.
 
 ## Step 3: finding the exact instants
+
+*This figure uses a synthetic signal to show the logic.*
 
 <p align="center"><img src="figures/fig5_detection.png" width="900" alt="(a) the wavelet signal at the event scale, with one peak per hand contact (blue) and hand release (orange); (b) the raw acceleration with shaded search regions and detected instants as triangles, aligned with dotted reference lines from the instrumented wheel"></p>
 
@@ -183,4 +195,4 @@ The wavelet-energy approach builds on time-frequency gait-event detection by Kha
 
 ## License
 
-The text, figures and animation on this page are licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit: Ramin Fathian, with a link to this page. They are original illustrations made from synthetic signals, not reproductions of the paper's figures. The article itself is © 2024 IEEE. Read it at the [DOI link](https://doi.org/10.1109/JBHI.2024.3407525).
+The text, figures and animation on this page are licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit: Ramin Fathian, with a link to this page. They are original illustrations, made from synthetic signals or from de-identified study recordings, and are not reproductions of the paper's figures. The article itself is © 2024 IEEE. Read it at the [DOI link](https://doi.org/10.1109/JBHI.2024.3407525).
