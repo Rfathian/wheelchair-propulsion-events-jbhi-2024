@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "Please cite the paper when using this work."
+title: "Feasibility and Validity of Wearable Sensors for Monitoring Temporal Parameters in Manual Wheelchair Propulsion (project page)"
+type: dataset
+authors:
+  - family-names: Fathian
+    given-names: Ramin
+    affiliation: University of Alberta
+date-released: 2026-11-27
+license: CC-BY-4.0
+repository-code: https://github.com/Rfathian/wheelchair-propulsion-events-jbhi-2024
+preferred-citation:
+  type: article
+  title: "Feasibility and Validity of Wearable Sensors for Monitoring Temporal Parameters in Manual Wheelchair Propulsion"
+  authors:
+    - family-names: Fathian
+      given-names: Ramin
+    - family-names: Khandan
+      given-names: Aminreza
+    - family-names: Rahmanifar
+      given-names: Nasim
+    - family-names: Ho
+      given-names: Chester
+    - family-names: Rouhani
+      given-names: Hossein
+  journal: IEEE Journal of Biomedical and Health Informatics
+  volume: 28
+  issue: 9
+  start: 5239
+  end: 5246
+  year: 2024
+  doi: 10.1109/JBHI.2024.3407525
