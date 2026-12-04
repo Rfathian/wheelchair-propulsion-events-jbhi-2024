@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Feasibility and validity of wearable sensors for monitoring temporal parameters in manual wheelchair propulsion | Fathian et al., IEEE JBHI 2024</title>
+  <meta name="description" content="Project page for Fathian et al., IEEE JBHI 2024: detecting hand contact and hand release during manual wheelchair propulsion from one hand-worn IMU with a speed-adaptive wavelet method, validated against an instrumented wheelchair in 23 participants.">
+  <meta name="keywords" content="manual wheelchair, propulsion, push phase, hand contact, IMU, wearable sensor, continuous wavelet transform, cadence adaptation, spinal cord injury, shoulder, Ramin Fathian">
+  <meta name="author" content="Ramin Fathian">
+  <link rel="canonical" href="https://rfathian.github.io/wheelchair-propulsion-events-jbhi-2024/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Feasibility and validity of wearable sensors for monitoring temporal parameters in manual wheelchair propulsion (IEEE JBHI 2024)">
+  <meta property="og:description" content="Hand contact and release from one hand IMU, with a wavelet detector that adapts to propulsion speed.">
+  <meta property="og:url" content="https://rfathian.github.io/wheelchair-propulsion-events-jbhi-2024/">
+  <meta property="og:image" content="https://rfathian.github.io/wheelchair-propulsion-events-jbhi-2024/figures/banner.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="citation_title" content="Feasibility and validity of wearable sensors for monitoring temporal parameters in manual wheelchair propulsion">
+  <meta name="citation_author" content="Fathian, Ramin">
+  <meta name="citation_author" content="Khandan, Aminreza">
+  <meta name="citation_author" content="Rahmanifar, Nasim">
+  <meta name="citation_author" content="Ho, Chester">
+  <meta name="citation_author" content="Rouhani, Hossein">
+  <meta name="citation_journal_title" content="IEEE Journal of Biomedical and Health Informatics">
+  <meta name="citation_volume" content="28">
+  <meta name="citation_issue" content="9">
+  <meta name="citation_firstpage" content="5239">
+  <meta name="citation_lastpage" content="5246">
+  <meta name="citation_publication_date" content="2024">
+  <meta name="citation_doi" content="10.1109/JBHI.2024.3407525">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Feasibility and validity of wearable sensors for monitoring temporal parameters in manual wheelchair propulsion",
+    "author": [
+      {"@type": "Person", "name": "Ramin Fathian", "url": "https://rfathian.github.io/"},
+      {"@type": "Person", "name": "Aminreza Khandan"},
+      {"@type": "Person", "name": "Nasim Rahmanifar"},
+      {"@type": "Person", "name": "Chester Ho"},
+      {"@type": "Person", "name": "Hossein Rouhani"}
+    ],
+    "isPartOf": {"@type": "Periodical", "name": "IEEE Journal of Biomedical and Health Informatics"},
+    "datePublished": "2024",
+    "sameAs": ["https://doi.org/10.1109/JBHI.2024.3407525", "https://pubmed.ncbi.nlm.nih.gov/38814765/"],
+    "about": ["manual wheelchair propulsion", "inertial measurement unit", "continuous wavelet transform", "event detection"]
+  }
+  </script>
+  <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+  <style>
+    .results-table td, .results-table th { text-align: center; }
+    figure.image img { border-radius: 6px; }
+    .caption { font-size: 13px; color: #666; margin-top: .4rem; }
+    .eq { font-family: Georgia, "Times New Roman", serif; font-size: 1.05rem; text-align: center; margin: .8rem 0; }
+  </style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop has-text-centered">
+      <h1 class="title is-1 publication-title">Feasibility and validity of wearable sensors for monitoring temporal parameters in manual wheelchair propulsion</h1>
+      <div class="is-size-5 publication-authors">
+        <span class="author-block"><a href="https://rfathian.github.io/">Ramin Fathian</a>,</span>
+        <span class="author-block">Aminreza Khandan,</span>
+        <span class="author-block">Nasim Rahmanifar,</span>
+        <span class="author-block">Chester Ho,</span>
+        <span class="author-block"><a href="https://www.ncbl.ualberta.ca/hossein-rouhani" target="_blank">Hossein Rouhani</a></span>
+      </div>
+      <div class="is-size-5 publication-authors">University of Alberta &middot; <i>IEEE Journal of Biomedical and Health Informatics</i> 28(9):5239–5246, 2024</div>
+      <div class="publication-links">
+        <span class="link-block"><a href="https://doi.org/10.1109/JBHI.2024.3407525" target="_blank" class="external-link button is-normal is-rounded is-dark"><span class="icon"><i class="fas fa-file-pdf"></i></span><span>Paper</span></a></span>
+        <span class="link-block"><a href="https://pubmed.ncbi.nlm.nih.gov/38814765/" target="_blank" class="external-link button is-normal is-rounded is-dark"><span class="icon"><i class="fas fa-book-medical"></i></span><span>PubMed</span></a></span>
+        <span class="link-block"><a href="https://github.com/Rfathian/wheelchair-propulsion-events-jbhi-2024/blob/main/docs/IMPLEMENTATION_GUIDE.md" target="_blank" class="external-link button is-normal is-rounded is-dark"><span class="icon"><i class="fas fa-list-ol"></i></span><span>Implementation guide</span></a></span>
+        <span class="link-block"><a href="https://github.com/Rfathian/wheelchair-propulsion-events-jbhi-2024" target="_blank" class="external-link button is-normal is-rounded is-dark"><span class="icon"><i class="fab fa-github"></i></span><span>GitHub</span></a></span>
+        <span class="link-block"><a href="https://rfathian.github.io/wheelchair-propulsion-patterns-jner-2026/" class="external-link button is-normal is-rounded is-dark"><span class="icon"><i class="fas fa-wheelchair"></i></span><span>Follow-up: propulsion patterns (JNER 2026)</span></a></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <figure class="image"><img src="figures/banner.png" alt="Wavelet scalogram above a hand-acceleration trace with hand-contact (blue) and hand-release (orange) markers"></figure>
+    <p class="caption has-text-centered">Picture drawn from one participant's recordings (de-identified).</p>
+  </div>
+</section>
+
+<section class="section hero is-light">
+  <div class="container is-max-desktop content">
+    <h2 class="title is-3 has-text-centered">The problem</h2>
+    <p>Manual wheelchair users push their wheels thousands of times a day, and the cumulative load on the shoulder is linked to pain and injury. Pushing frequency, push duration and recovery duration describe that exposure. Measuring them normally needs an instrumented wheel or a motion-capture lab, and neither can follow someone through daily life.</p>
+    <p>The paper asks whether <b>one inertial measurement unit (IMU) on the back of the hand</b> can find the two events that structure every stroke: <b>hand contact</b>, when the push starts, and <b>hand release</b>, when the recovery starts. Once those two instants are known, push time, recovery time, cycle time, cadence and the push/recovery ratio all follow.</p>
+    <figure class="image"><img src="figures/fig1_phases.png" alt="Three propulsion cycles of real hand acceleration with hand-contact and hand-release lines from the instrumented wheel, push phases shaded, and brackets for push, recovery and cycle time"></figure>
+    <p class="caption has-text-centered">Picture drawn from one participant's recordings (de-identified).</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop content">
+    <h2 class="title is-3 has-text-centered">How the detector works</h2>
+    <figure class="image"><img src="figures/fig2_pipeline.png" alt="Eight-step pipeline: hand IMU, filter and windows, Morlet CWT, scale energy, cadence adaptation, Stage 1 event regions, Stage 2 exact instants, contacts and releases"></figure>
+    <p class="caption has-text-centered">The small previews inside the boxes are pictures drawn from one participant's recordings (de-identified).</p>
+    <ol>
+      <li><b>Time-frequency analysis.</b> The resultant hand acceleration is low-passed and decomposed with a Morlet continuous wavelet transform (CWT), window by window.</li>
+      <li><b>Cadence adaptation.</b> In each window the method finds two characteristic scales, one for the <i>events</i> and one for the <i>cycles</i>, and tracks them as the user speeds up or slows down.</li>
+      <li><b>Event localisation.</b> The wavelet signal at the event scale marks a region around each event (Stage 1). The exact instant is the acceleration peak inside that region (Stage 2).</li>
+    </ol>
+  </div>
+</section>
+
+<section class="section hero is-light">
+  <div class="container is-max-desktop content">
+    <h2 class="title is-3 has-text-centered">Step 1: from acceleration to scale energy</h2>
+    <p>Summing the squared wavelet coefficients over time gives one energy value per scale:</p>
+    <p class="eq">E(s) = &sum;<sub>n</sub> |CWT(s, n)|<sup>2</sup></p>
+    <p>Because propulsion is periodic, the energy curve has <b>two peaks</b>: one at the <b>cycle scale</b> &mu;<sub>c</sub> and one at the <b>event scale</b> &mu;<sub>e</sub>. Each stroke contains two events (contact and release), so the event rhythm is about twice the cycle rhythm, and &mu;<sub>e</sub> &asymp; &mu;<sub>c</sub>/2. That factor of two is what the speed adaptation relies on.</p>
+    <figure class="image"><img src="figures/fig3_cwt_energy.png" alt="Real hand acceleration with one analysis window; the scalogram with event and cycle scales; the scale-energy curve with its two peaks"></figure>
+    <p class="caption has-text-centered">Picture drawn from one participant's recordings (de-identified).</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop content">
+    <h2 class="title is-3 has-text-centered">Step 2: the speed-adaptive part</h2>
+    <p>As cadence changes, both energy peaks slide along the scale axis: faster pushing moves them to smaller scales and slower pushing to larger ones. A fixed-scale detector would lose the events as soon as the user changed speed. The cadence-adaptation mechanism tracks the peaks from window to window, much as a tuner follows a sliding note.</p>
+    <figure class="image"><img src="figures/anim_cadence_adaptation.gif" alt="Animation: the analysis window slides along one participant's slow, medium and fast trials; the energy curve is overlaid on the prior from the previous window, and the tracked scales step down as cadence rises"></figure>
+    <p class="caption has-text-centered">Picture drawn from one participant's recordings (de-identified).</p>
+    <ol>
+      <li><b>Predict:</b> the previous window's two-peak shape is the prior.</li>
+      <li><b>Measure the shift:</b> cross-correlating the prior with the current energy curve gives the scale shift t, how far the cadence moved.</li>
+      <li><b>Split the curve:</b> the energy minimum between the shifted peaks separates the event region from the cycle region.</li>
+      <li><b>Update:</b> the new event and cycle scales are the peaks on either side; they become the prior for the next window.</li>
+      <li><b>Check for abrupt changes:</b> if the shift leaves the scale range, or the two scales break the factor-of-two relation (|&mu;<sub>c</sub>/&mu;<sub>e</sub> &minus; 2| &ge; 0.2), a two-term Gaussian mixture re-initialises the estimate.</li>
+    </ol>
+    <figure class="image"><img src="figures/fig4_cadence_adaptation.png" alt="Cycle time measured by the wheel and implied by the tracked cycle scale from the IMU alone, across slow, medium and fast trials; scalogram with tracked scales; energy curves per trial"></figure>
+    <p class="caption has-text-centered">Picture drawn from one participant's recordings (de-identified). Three trials (45 s each) joined end to end; dashed lines mark the joins.</p>
+    <p>From the hand IMU alone, the tracked cycle scale follows the cycle time measured by the wheel from about 1.3 s down to about 0.85 s per stroke, and the event scale stays at about half the cycle scale (126/251, 97/196, 85/170).</p>
+  </div>
+</section>
+
+<section class="section hero is-light">
+  <div class="container is-max-desktop content">
+    <h2 class="title is-3 has-text-centered">Step 3: finding the exact instants</h2>
+    <figure class="image"><img src="figures/fig5_detection.png" alt="The wavelet signal at the event scale with one peak per event; the raw acceleration with search regions and detected instants"></figure>
+    <p class="caption has-text-centered">Synthetic signal, generated for illustration. Not participant data.</p>
+    <ul>
+      <li><b>Stage 1, regions:</b> the CWT read along the tracked event scale is a smooth oscillation at the event rhythm; each peak marks the neighbourhood of one event.</li>
+      <li><b>Stage 2, instants:</b> inside each region, the sample with the largest unfiltered resultant acceleration is the event instant.</li>
+      <li><b>Labelling:</b> events alternate contact, release, contact, release; each push runs from a contact to the next release.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop content">
+    <h2 class="title is-3 has-text-centered">How it was validated</h2>
+    <table class="table is-fullwidth">
+      <tbody>
+        <tr><th>Participants</th><td>23 (14 male, 9 female), including 9 experienced manual wheelchair users</td></tr>
+        <tr><th>Setup</th><td>Instrumented wheelchair on a roller platform</td></tr>
+        <tr><th>Hand sensor</th><td>One IMU on the dorsal hand over the 3rd metacarpal; triaxial acceleration at 100 Hz</td></tr>
+        <tr><th>Reference</th><td>SMARTWheel force- and moment-sensing push-rims, 240 Hz</td></tr>
+        <tr><th>Trials</th><td>Self-selected slow, medium and fast propulsion for 1 min each, plus one trial of more than 5 min, with varied posture and push pattern</td></tr>
+        <tr><th>Reference events</th><td>Moment about the lateral axis, offset removed (median of a 10 s no-contact period), threshold at 5 SD of that period</td></tr>
+        <tr><th>Ethics</th><td>University of Alberta Research Ethics Board, Pro00115722</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section hero is-light">
+  <div class="container is-max-desktop content">
+    <h2 class="title is-3 has-text-centered">Results reported in the paper</h2>
+    <figure class="image"><img src="figures/fig6_reported_results.png" alt="Accuracy, F1, precision and sensitivity for hand contact and release; timing errors for contact, release, push duration and recovery duration"></figure>
+    <p class="caption has-text-centered">Aggregate values as reported in the paper (23 participants). Not recomputed here.</p>
+    <table class="table is-fullwidth results-table">
+      <thead><tr><th>Metric, mean (SD)</th><th>Hand contact</th><th>Hand release</th></tr></thead>
+      <tbody>
+        <tr><td>Accuracy</td><td>96 % (7)</td><td>96 % (7)</td></tr>
+        <tr><td>F1-score</td><td>98 % (4)</td><td>98 % (4)</td></tr>
+        <tr><td>Precision</td><td>96 % (6)</td><td>96 % (6)</td></tr>
+        <tr><td>Sensitivity</td><td>99 % (3)</td><td>99 % (3)</td></tr>
+        <tr><td>Absolute timing error</td><td>10 ± 20 ms</td><td>20 ± 30 ms</td></tr>
+      </tbody>
+    </table>
+    <p>Push-duration error was 10 ± 60 ms and recovery-duration error −20 ± 80 ms (0.4 ± 2.0 % and −0.6 ± 3.0 % of the cycle).</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop content">
+    <h2 class="title is-3 has-text-centered">Limitations</h2>
+    <ul>
+      <li><b>Lab setting:</b> validated on a roller platform; turns, slopes and chair acceleration in daily life also affect the accelerometer.</li>
+      <li><b>Sensor placement:</b> only the hand placement was validated.</li>
+      <li><b>Untuned adaptation:</b> tuning the cadence adaptation to reduce false positives and negatives was not studied.</li>
+      <li><b>Sudden changes:</b> reaction to abrupt speed changes or unexpected hand movements was not studied.</li>
+    </ul>
+    <h2 class="title is-4">Earlier versions</h2>
+    <ul>
+      <li>Fathian R, Noamani A, Ho C, Rouhani H. Manual wheelchair stroke time estimation using hand-mounted sensor. CSME International Congress, Charlottetown, 2021. <i>Progress in Canadian Mechanical Engineering</i>, vol. 4.</li>
+      <li>Fathian R, Khandan A, Ho C, Rouhani H. Estimating push phase duration of wheelchair propulsion using hand mounted IMU. <i>Topics in Spinal Cord Injury Rehabilitation</i> 29(Suppl):233, 2023. 10th National Spinal Cord Injury Conference, Toronto. Student Competition (Technology Innovation), 2nd Place Award.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title">BibTeX</h2>
+    <pre><code>@article{Fathian2024WheelchairIMU,
+  author  = {Fathian, Ramin and Khandan, Aminreza and Rahmanifar, Nasim and Ho, Chester and Rouhani, Hossein},
+  title   = {Feasibility and Validity of Wearable Sensors for Monitoring Temporal Parameters in Manual Wheelchair Propulsion},
+  journal = {IEEE Journal of Biomedical and Health Informatics},
+  year    = {2024}, volume = {28}, number = {9}, pages = {5239--5246},
+  doi     = {10.1109/JBHI.2024.3407525}
+}</code></pre>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container is-max-desktop has-text-centered content">
+    <p><b>More projects by Ramin Fathian:</b> <a href="https://rfathian.github.io/">All project pages</a> &middot; <a href="https://www.raminfathian.com" target="_blank">raminfathian.com</a> &middot; <a href="https://github.com/Rfathian" target="_blank">GitHub</a></p>
+    <p style="font-size:13px">Text, figures and animation on this page: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. They are original illustrations, not reproductions of the paper's figures. The article is &copy; 2024 IEEE.</p>
+  </div>
+</footer>
+</body>
+</html>

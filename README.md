@@ -1,4 +1,4 @@
-# Wheelchair propulsion event detection from a single hand-worn IMU
+# Feasibility and validity of wearable sensors for monitoring temporal parameters in manual wheelchair propulsion
 
 <p align="center"><img src="figures/banner.png" width="900" alt="Wavelet scalogram above a hand-acceleration trace with hand-contact (blue) and hand-release (orange) markers"></p>
 <p align="center"><sub><i>Picture drawn from one participant's recordings (de-identified).</i></sub></p>
@@ -11,7 +11,7 @@
 
 **Fathian R, Khandan A, Rahmanifar N, Ho C, Rouhani H.** *Feasibility and Validity of Wearable Sensors for Monitoring Temporal Parameters in Manual Wheelchair Propulsion.* IEEE Journal of Biomedical and Health Informatics 2024;28(9):5239–5246. [doi:10.1109/JBHI.2024.3407525](https://doi.org/10.1109/JBHI.2024.3407525)
 
-**All project pages by Ramin Fathian:** [rfathian.github.io](https://rfathian.github.io/)
+**Website:** [rfathian.github.io/wheelchair-propulsion-events-jbhi-2024](https://rfathian.github.io/wheelchair-propulsion-events-jbhi-2024/) · **All project pages:** [rfathian.github.io](https://rfathian.github.io/)
 
 This repository is the project page for the paper. It explains how the method works, with new diagrams and an implementation guide. **It contains no code and no data files.**
 
@@ -33,7 +33,8 @@ Where the figures come from:
 7. [Results reported in the paper](#results-reported-in-the-paper)
 8. [How an implementation should work](#how-an-implementation-should-work)
 9. [Limitations](#limitations)
-10. [Citation](#citation)
+10. [Earlier versions](#earlier-versions)
+11. [Citation](#citation)
 
 ---
 
@@ -185,6 +186,11 @@ These limitations are stated in the paper:
 - **Sensor placement.** Only the hand placement was validated. Other placements, such as the wrist, still need to be tested.
 - **Untuned adaptation.** How to tune the cadence adaptation to further reduce false positives and false negatives was not studied.
 - **Sudden changes.** How the mechanism reacts to very sudden changes in the signal, such as an abrupt speed change or an unexpected hand movement, was not studied.
+
+## Earlier versions
+
+- Fathian R, Noamani A, Ho C, Rouhani H. Manual wheelchair stroke time estimation using hand-mounted sensor. CSME International Congress, Charlottetown, 2021. *Progress in Canadian Mechanical Engineering*, vol. 4.
+- Fathian R, Khandan A, Ho C, Rouhani H. Estimating push phase duration of wheelchair propulsion using hand mounted IMU. *Topics in Spinal Cord Injury Rehabilitation* 29(Suppl):233, 2023. 10th National Spinal Cord Injury Conference, Toronto. Student Competition (Technology Innovation), 2nd Place Award.
 
 ## Citation
 
