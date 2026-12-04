@@ -11,6 +11,8 @@
 
 **Fathian R, Khandan A, Rahmanifar N, Ho C, Rouhani H.** *Feasibility and Validity of Wearable Sensors for Monitoring Temporal Parameters in Manual Wheelchair Propulsion.* IEEE Journal of Biomedical and Health Informatics 2024;28(9):5239–5246. [doi:10.1109/JBHI.2024.3407525](https://doi.org/10.1109/JBHI.2024.3407525)
 
+**All project pages by Ramin Fathian:** [rfathian.github.io](https://rfathian.github.io/)
+
 This repository is the project page for the paper. It explains how the method works, with new diagrams and an implementation guide. **It contains no code and no data files.**
 
 Where the figures come from:
