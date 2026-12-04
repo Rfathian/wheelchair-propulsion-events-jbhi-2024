@@ -1,6 +1,7 @@
 # Wheelchair propulsion event detection from a single hand-worn IMU
 
 <p align="center"><img src="figures/banner.png" width="900" alt="Wavelet scalogram above a hand-acceleration trace with hand-contact (blue) and hand-release (orange) markers"></p>
+<p align="center"><sub><i>Picture drawn from one participant's recordings (de-identified). Only the image is published; no data files are shared.</i></sub></p>
 
 [![DOI](https://img.shields.io/badge/DOI-10.1109%2FJBHI.2024.3407525-blue)](https://doi.org/10.1109/JBHI.2024.3407525)
 ![Journal](https://img.shields.io/badge/IEEE%20JBHI-28(9)%3A5239%E2%80%935246-2a78d6)
@@ -44,6 +45,7 @@ The question in the paper is whether **one inertial measurement unit (IMU) on th
 - **Hand release:** the hand leaves the rim and the recovery starts.
 
 <p align="center"><img src="figures/fig1_phases.png" width="860" alt="Three propulsion cycles of real hand acceleration, with hand-contact lines in blue and hand-release lines in orange from the instrumented wheel, push phases shaded, and brackets for push, recovery and cycle time"></p>
+<p align="center"><sub><i>Picture drawn from one participant's recordings (de-identified). Only the image is published; no data files are shared.</i></sub></p>
 
 The sharpest acceleration peak in each cycle comes just before the wheel registers contact, as the hand closes on the rim. The push phase covers about 45 % of the cycle here.
 
@@ -52,6 +54,7 @@ Once those two instants are known, every temporal parameter follows: push time, 
 ## How the detector works
 
 <p align="center"><img src="figures/fig2_pipeline.png" width="900" alt="Eight-step pipeline: hand IMU, filter and windows, Morlet CWT, scale energy, cadence adaptation, Stage 1 event regions, Stage 2 exact instants, contacts and releases. A validation-only strip shows the reference path from the instrumented wheel"></p>
+<p align="center"><sub><i>The small previews inside the boxes are pictures drawn from one participant's recordings (de-identified). Only the image is published; no data files are shared.</i></sub></p>
 
 The method needs only the hand IMU at run time. It works in three steps:
 
@@ -74,6 +77,7 @@ Small scales capture short, sharp features (the impacts at contact and release).
 $$E_s = \sum_{n} \left|\mathrm{CWT}(s,n)\right|^2$$
 
 <p align="center"><img src="figures/fig3_cwt_energy.png" width="900" alt="(a) real hand acceleration with one analysis window highlighted and the wheel-reference events dotted; (b) the scalogram with the event and cycle scales marked; (c) the scale-energy curve with two peaks labelled mu-e for events and mu-c for cycles"></p>
+<p align="center"><sub><i>Picture drawn from one participant's recordings (de-identified). Only the image is published; no data files are shared.</i></sub></p>
 
 Because propulsion is periodic, $E_s$ has **two peaks**: one at the **cycle scale** $\mu_c$ and one at the **event scale** $\mu_e$, with $\mu_e < \mu_c$. Each stroke contains *two* events (contact and release), so the event rhythm is about twice the cycle rhythm and
 
@@ -88,6 +92,7 @@ People do not push at a constant rate. They start slowly, accelerate, cruise, ea
 The paper's cadence-adaptation mechanism tracks the peaks from window to window, much as a tuner follows a sliding note:
 
 <p align="center"><img src="figures/anim_cadence_adaptation.gif" width="860" alt="Animation: the analysis window slides along one participant's real slow, medium and fast trials joined end to end; the current scale-energy curve is overlaid on the prior from the previous window, and the tracked event and cycle scales step down as cadence rises"></p>
+<p align="center"><sub><i>Picture drawn from one participant's recordings (de-identified). Only the image is published; no data files are shared.</i></sub></p>
 
 For each new window $i$:
 
@@ -100,6 +105,7 @@ For each new window $i$:
 5. **Check for abrupt changes.** If the shifted range falls outside the scale range ($\mu_e^{-}+t \le 1$ or $\mu_c^{-}+t \ge S_{\max}$), or the two scales break the factor-of-two relation ($|\hat\mu_c/\hat\mu_e - 2| \ge 0.2$), the change was too fast to track by shifting. In that case a two-term Gaussian mixture is fitted to the energy curves to re-initialise the estimate.
 
 <p align="center"><img src="figures/fig4_cadence_adaptation.png" width="900" alt="(a) cycle time per stroke measured by the instrumented wheel and the cycle time implied by the tracked cycle scale from the IMU alone, agreeing across slow, medium and fast trials; (b) scalogram with the tracked event and cycle scales overlaid; (c) scale-energy curves for the slow, medium and fast trials, with both peaks moving to smaller scales as cadence increases"></p>
+<p align="center"><sub><i>Picture drawn from one participant's recordings (de-identified). Only the image is published; no data files are shared.</i></sub></p>
 
 The figure uses real data: one participant's slow, medium and fast trials (45 s of each), joined end to end. The dashed lines mark the joins.
 
@@ -113,6 +119,7 @@ The paper credits this mechanism for avoiding the false detections that purely s
 *This figure uses a synthetic signal to show the logic.*
 
 <p align="center"><img src="figures/fig5_detection.png" width="900" alt="(a) the wavelet signal at the event scale, with one peak per hand contact (blue) and hand release (orange); (b) the raw acceleration with shaded search regions and detected instants as triangles, aligned with dotted reference lines from the instrumented wheel"></p>
+<p align="center"><sub><i>Synthetic signal, generated for illustration. Not participant data.</i></sub></p>
 
 - **Stage 1: regions.** Read the CWT along the tracked event scale to get $\hat{x}_e = [\mathrm{CWT}(\hat\mu_e,1), \ldots, \mathrm{CWT}(\hat\mu_e,M)]$. This is a smooth oscillation at the event rhythm, and each of its peaks marks the neighbourhood of one event. The cycle-scale signal $\hat{x}_c$ is built the same way and gives the stroke rhythm.
 - **Stage 2: instants.** Inside each region, the sample with the **largest unfiltered resultant acceleration** is taken as the event instant. This uses the sharp impact the hand makes when it lands on or leaves the rim.
@@ -135,6 +142,7 @@ The paper credits this mechanism for avoiding the false detections that purely s
 ## Results reported in the paper
 
 <p align="center"><img src="figures/fig6_reported_results.png" width="860" alt="Left: accuracy 96%, F1 98%, precision 96% and sensitivity 99% for both hand contact and hand release, with standard deviations. Right: timing errors of 10 ± 20 ms (contact), 20 ± 30 ms (release), 10 ± 60 ms (push duration) and −20 ± 80 ms (recovery duration)"></p>
+<p align="center"><sub><i>Aggregate values as reported in the paper (23 participants). Not recomputed here.</i></sub></p>
 
 | Metric, mean (SD) | Hand contact | Hand release |
 |---|---|---|
